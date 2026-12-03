@@ -4,7 +4,11 @@
 name: firecrawl-mcp
 services:
   firecrawl-mcp:
-    image: ghcr.io/oryonntech/firecrawl-mcp:${VERSAO:-v1.0.0}
+    # Esteira com versão fixa (03/12/2026): a VPS roda a referência do versoes.conf
+    # (oryonntech-com-site/deploy/esteira/versoes.conf: v1.0.1@sha256:6db76f10...). A esteira baixa
+    # essa referência, confere o digest e põe esta etiqueta nela (mesma etiqueta da linha).
+    # Versão nova = tag vX.Y.Z + PR no versoes.conf + esta etiqueta no compose.
+    image: ghcr.io/oryonntech/firecrawl-mcp:v1.0.1
     restart: unless-stopped
     env_file: .env
     # environment vence o env_file: estas travas não mudam por engano no .env.
